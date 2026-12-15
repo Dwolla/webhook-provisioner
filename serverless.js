@@ -22,6 +22,8 @@ module.exports = {
       "arn:aws:lambda:${self:provider.region}:${aws:accountId}:function:${self:custom.project}-*-lambda-${self:provider.stage}",
     logGroupArn:
       "arn:aws:logs:${self:provider.region}:${aws:accountId}:log-group:*",
+    lambdaLogGroupArn:
+      "arn:aws:logs:${self:provider.region}:${aws:accountId}:log-group:/aws/lambda/${self:custom.project}-*-lambda-${self:provider.stage}",
     logStreamArn:
       "arn:aws:logs:${self:provider.region}:${aws:accountId}:log-group:/aws/lambda/${self:custom.project}-*-lambda-${self:provider.stage}:*",
     policyArn:
@@ -57,7 +59,10 @@ module.exports = {
         {
           Effect: "Allow",
           Action: ["logs:PutMetricFilter", "logs:PutRetentionPolicy"],
-          Resource: "${self:custom.logStreamArn}",
+          Resource: [
+            "${self:custom.lambdaLogGroupArn}",
+            "${self:custom.logStreamArn}",
+          ],
         },
         {
           Effect: "Allow",
@@ -151,7 +156,10 @@ module.exports = {
         {
           Effect: "Allow",
           Action: ["logs:DeleteLogGroup", "logs:DeleteMetricFilter"],
-          Resource: "${self:custom.logStreamArn}",
+          Resource: [
+            "${self:custom.lambdaLogGroupArn}",
+            "${self:custom.logStreamArn}",
+          ],
         },
         {
           Effect: "Allow",
